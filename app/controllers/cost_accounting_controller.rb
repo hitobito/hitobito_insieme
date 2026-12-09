@@ -20,7 +20,7 @@ class CostAccountingController < ReportingBaseController
   before_action :report, only: [:edit]
 
   rescue_from ActiveRecord::RecordNotFound do
-    redirect_to request.parameters.except(:report).merge({action: index})
+    redirect_to request.parameters.except(:report).merge(action: :index, only_path: true)
   end
 
   def index
