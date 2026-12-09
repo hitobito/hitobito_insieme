@@ -38,7 +38,7 @@ class CapitalSubstrate < ActiveRecord::Base
     self.class
       .where(group_id: group_id)
       .where.not(previous_substrate_sum: nil)
-      .where("year <= #{year}")
+      .where(year: ..year)
       .order(year: :desc)
       .select(:previous_substrate_sum)
       .first
