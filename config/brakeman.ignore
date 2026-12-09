@@ -1,0 +1,166 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "31f834572832fd82a954b9f23a15b66381396a8ddfa41aceedf1a23492aa4753",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/domain/fp2020/course_reporting/client_statistics.rb",
+      "line": 128,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Event::CourseRecord.select(\"MAX(groups.id) AS group_id, events.leistungskategorie AS event_leistungskategorie, #{\"CASE events.fachkonzept #{{ :freizeit_jugend => \"sport\", :freizeit_erwachsen => \"sport\", :sport_jugend => \"sport\", :sport_erwachsen => \"sport\", :autonomie_foerderung => \"weiterbildung\", :treffpunkt => \"treffpunkt\" }.map do\n \"WHEN '#{fachkonzept}' THEN '#{kursinhalt}'\"\n end.join(\" \")} ELSE events.fachkonzept END AS event_fachkonzept\"}, SUM(event_course_records.anzahl_kurse) AS course_count, #{\"CASE events.leistungskategorie\\nWHEN 'tp' THEN SUM(COALESCE(event_course_records.betreuungsstunden, 0))\\nELSE\\n  (\\n    SUM(COALESCE(event_course_records.tage_behinderte, 0)) +\\n    SUM(COALESCE(event_course_records.tage_angehoerige, 0))\\n  )\\nEND AS course_hours\\n\".split(\"\\n\").map(&:strip).join(\" \")}, #{\"CASE events.leistungskategorie\\nWHEN 'tp' THEN 0\\nELSE\\n  CASE MAX(events.type)\\n  WHEN 'Event::AggregateCourse' THEN\\n    SUM(COALESCE(event_course_records.tage_weitere, 0))\\n  ELSE\\n    SUM(\\n      (\\n        COALESCE(event_course_records.teilnehmende_weitere, 0) *\\n        event_course_records.kursdauer\\n      ) - COALESCE(event_course_records.absenzen_weitere, 0)\\n    )\\n  END\\nEND AS other_attendees\\n\".split(\"\\n\").map(&:strip).join(\" \")}, #{}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Fp2020::CourseReporting::ClientStatistics",
+        "method": "group_canton_participants_relation"
+      },
+      "user_input": "{ :freizeit_jugend => \"sport\", :freizeit_erwachsen => \"sport\", :sport_jugend => \"sport\", :sport_erwachsen => \"sport\", :autonomie_foerderung => \"weiterbildung\", :treffpunkt => \"treffpunkt\" }.map do\n \"WHEN '#{fachkonzept}' THEN '#{kursinhalt}'\"\n end.join(\" \")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only fixed SQL and class constants are interpolated, no request input."
+    },
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "3ac569fd287441876ff89716686269a4ceeadf899ae0384245b2d77e09910722",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/cost_accounting_controller.rb",
+      "line": 23,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(request.parameters.except(:report).merge(:action => :index, :only_path => true))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "CostAccountingController",
+        "method": null
+      },
+      "user_input": "request.parameters.except(:report).merge(:action => :index, :only_path => true)",
+      "confidence": "High",
+      "cwe_id": [
+        601
+      ],
+      "note": "Only a path is built (only_path), so the request cannot choose the host."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "4fbac11566f0885ced4e37352d0d3cf2b86fa28c326b2fda3d2c88628354c05f",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/domain/fp2024/course_reporting/client_statistics.rb",
+      "line": 128,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Event::CourseRecord.select(\"MAX(groups.id) AS group_id, events.leistungskategorie AS event_leistungskategorie, #{\"CASE events.fachkonzept #{{ :freizeit_jugend => \"sport\", :freizeit_erwachsen => \"sport\", :sport_jugend => \"sport\", :sport_erwachsen => \"sport\", :autonomie_foerderung => \"weiterbildung\", :treffpunkt => \"treffpunkt\" }.map do\n \"WHEN '#{fachkonzept}' THEN '#{kursinhalt}'\"\n end.join(\" \")} ELSE events.fachkonzept END AS event_fachkonzept\"}, SUM(event_course_records.anzahl_kurse) AS course_count, #{\"CASE events.leistungskategorie\\nWHEN 'tp' THEN SUM(COALESCE(event_course_records.betreuungsstunden, 0))\\nELSE\\n  (\\n    SUM(COALESCE(event_course_records.tage_behinderte, 0)) +\\n    SUM(COALESCE(event_course_records.tage_angehoerige, 0))\\n  )\\nEND AS course_hours\\n\".split(\"\\n\").map(&:strip).join(\" \")}, #{\"CASE events.leistungskategorie\\nWHEN 'tp' THEN 0\\nELSE\\n  CASE MAX(events.type)\\n  WHEN 'Event::AggregateCourse' THEN\\n    SUM(COALESCE(event_course_records.tage_weitere, 0))\\n  ELSE\\n    SUM(\\n      (\\n        COALESCE(event_course_records.teilnehmende_weitere, 0) *\\n        event_course_records.kursdauer\\n      ) - COALESCE(event_course_records.absenzen_weitere, 0)\\n    )\\n  END\\nEND AS other_attendees\\n\".split(\"\\n\").map(&:strip).join(\" \")}, #{}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Fp2024::CourseReporting::ClientStatistics",
+        "method": "group_canton_participants_relation"
+      },
+      "user_input": "{ :freizeit_jugend => \"sport\", :freizeit_erwachsen => \"sport\", :sport_jugend => \"sport\", :sport_erwachsen => \"sport\", :autonomie_foerderung => \"weiterbildung\", :treffpunkt => \"treffpunkt\" }.map do\n \"WHEN '#{fachkonzept}' THEN '#{kursinhalt}'\"\n end.join(\" \")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only fixed SQL and class constants are interpolated, no request input."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "72ee9d0e0e4461ad7f4b8c5781ecaad49fd8b29832f9f1293895e02b1e4d1a5e",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/domain/fp2015/course_reporting/client_statistics.rb",
+      "line": 67,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Event::CourseRecord.select((\"events.leistungskategorie, \" + select_sum([:teilnehmende_behinderte, :teilnehmende_angehoerige, :teilnehmende_mehrfachbehinderte])))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Fp2015::CourseReporting::ClientStatistics",
+        "method": "load_participant_counts"
+      },
+      "user_input": "select_sum([:teilnehmende_behinderte, :teilnehmende_angehoerige, :teilnehmende_mehrfachbehinderte])",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only fixed SQL and class constants are interpolated, no request input."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "752ed69d3b0495b1abe730ccde9d5f733b097a3ffca1a4db5f163df12bbe7fb5",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/domain/fp2022/course_reporting/client_statistics.rb",
+      "line": 128,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Event::CourseRecord.select(\"MAX(groups.id) AS group_id, events.leistungskategorie AS event_leistungskategorie, #{\"CASE events.fachkonzept #{{ :freizeit_jugend => \"sport\", :freizeit_erwachsen => \"sport\", :sport_jugend => \"sport\", :sport_erwachsen => \"sport\", :autonomie_foerderung => \"weiterbildung\", :treffpunkt => \"treffpunkt\" }.map do\n \"WHEN '#{fachkonzept}' THEN '#{kursinhalt}'\"\n end.join(\" \")} ELSE events.fachkonzept END AS event_fachkonzept\"}, SUM(event_course_records.anzahl_kurse) AS course_count, #{\"CASE events.leistungskategorie\\nWHEN 'tp' THEN SUM(COALESCE(event_course_records.betreuungsstunden, 0))\\nELSE\\n  (\\n    SUM(COALESCE(event_course_records.tage_behinderte, 0)) +\\n    SUM(COALESCE(event_course_records.tage_angehoerige, 0))\\n  )\\nEND AS course_hours\\n\".split(\"\\n\").map(&:strip).join(\" \")}, #{\"CASE events.leistungskategorie\\nWHEN 'tp' THEN 0\\nELSE\\n  CASE MAX(events.type)\\n  WHEN 'Event::AggregateCourse' THEN\\n    SUM(COALESCE(event_course_records.tage_weitere, 0))\\n  ELSE\\n    SUM(\\n      (\\n        COALESCE(event_course_records.teilnehmende_weitere, 0) *\\n        event_course_records.kursdauer\\n      ) - COALESCE(event_course_records.absenzen_weitere, 0)\\n    )\\n  END\\nEND AS other_attendees\\n\".split(\"\\n\").map(&:strip).join(\" \")}, #{}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Fp2022::CourseReporting::ClientStatistics",
+        "method": "group_canton_participants_relation"
+      },
+      "user_input": "{ :freizeit_jugend => \"sport\", :freizeit_erwachsen => \"sport\", :sport_jugend => \"sport\", :sport_erwachsen => \"sport\", :autonomie_foerderung => \"weiterbildung\", :treffpunkt => \"treffpunkt\" }.map do\n \"WHEN '#{fachkonzept}' THEN '#{kursinhalt}'\"\n end.join(\" \")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only fixed SQL and class constants are interpolated, no request input."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "a6fa3492b10e6588de8f56a653052e2a6b327248242dd576d5ed0d2b73398933",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/domain/fp2026/course_reporting/client_statistics.rb",
+      "line": 128,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Event::CourseRecord.select(\"MAX(groups.id) AS group_id, events.leistungskategorie AS event_leistungskategorie, #{\"CASE events.fachkonzept #{{ :freizeit_jugend => \"sport\", :freizeit_erwachsen => \"sport\", :sport_jugend => \"sport\", :sport_erwachsen => \"sport\", :autonomie_foerderung => \"weiterbildung\", :treffpunkt => \"treffpunkt\" }.map do\n \"WHEN '#{fachkonzept}' THEN '#{kursinhalt}'\"\n end.join(\" \")} ELSE events.fachkonzept END AS event_fachkonzept\"}, SUM(event_course_records.anzahl_kurse) AS course_count, #{\"CASE events.leistungskategorie\\nWHEN 'tp' THEN SUM(COALESCE(event_course_records.betreuungsstunden, 0))\\nELSE\\n  (\\n    SUM(COALESCE(event_course_records.tage_behinderte, 0)) +\\n    SUM(COALESCE(event_course_records.tage_angehoerige, 0))\\n  )\\nEND AS course_hours\\n\".split(\"\\n\").map(&:strip).join(\" \")}, #{\"CASE events.leistungskategorie\\nWHEN 'tp' THEN 0\\nELSE\\n  CASE MAX(events.type)\\n  WHEN 'Event::AggregateCourse' THEN\\n    SUM(COALESCE(event_course_records.tage_weitere, 0))\\n  ELSE\\n    SUM(\\n      (\\n        COALESCE(event_course_records.teilnehmende_weitere, 0) *\\n        event_course_records.kursdauer\\n      ) - COALESCE(event_course_records.absenzen_weitere, 0)\\n    )\\n  END\\nEND AS other_attendees\\n\".split(\"\\n\").map(&:strip).join(\" \")}, #{}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Fp2026::CourseReporting::ClientStatistics",
+        "method": "group_canton_participants_relation"
+      },
+      "user_input": "{ :freizeit_jugend => \"sport\", :freizeit_erwachsen => \"sport\", :sport_jugend => \"sport\", :sport_erwachsen => \"sport\", :autonomie_foerderung => \"weiterbildung\", :treffpunkt => \"treffpunkt\" }.map do\n \"WHEN '#{fachkonzept}' THEN '#{kursinhalt}'\"\n end.join(\" \")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only fixed SQL and class constants are interpolated, no request input."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "d4c67c9baa196724240567e369afe98a42cfc837af2b19b71fe0be012f8d6121",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/domain/fp2015/course_reporting/client_statistics.rb",
+      "line": 86,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Event::ParticipationCantonCount.select((\"events.leistungskategorie, \" + select_sum(cantons)))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Fp2015::CourseReporting::ClientStatistics",
+        "method": "load_canton_counts"
+      },
+      "user_input": "select_sum(cantons)",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only fixed SQL and class constants are interpolated, no request input."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}
