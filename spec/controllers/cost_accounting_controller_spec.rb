@@ -14,6 +14,14 @@ describe CostAccountingController do
     end.to raise_error(CanCan::AccessDenied)
   end
 
+  context "GET edit for an unknown report" do
+    it "redirects to the index on the current host, ignoring a host from the request" do
+      get :edit, params: {id: groups(:be).id, year: 2014, report: "unknown", host: "evil.example"}
+      expect(response).to have_http_status(:redirect)
+      expect(response.location).not_to include("evil.example")
+    end
+  end
+
   context "GET index.html" do
     it "uses default reporting year" do
       GlobalValue.first.update!(default_reporting_year: 2010)
