@@ -408,6 +408,16 @@ fr:
       headers:
         beratung: Conseil social
       beratung: Conseil social
+      abgrenzung_fibu: Régularisation comptabilité financière
+      raeumlichkeiten: Locaux
+      mittelbeschaffung: Collecte de fonds
+      verwaltung: Administration
+      medien_und_publikationen: Médias et publications
+      jahreskurse: Cours annuels
+      blockkurse: Cours en bloc
+      tageskurse: Cours d'un jour
+      treffpunkte: Lieux d'accueil
+      lufeb: PROSPREH
       pro_verein:
         # row-labels
         type: Types de frais
@@ -555,6 +565,16 @@ fr:
       headers:
         beratung: Conseil social
       beratung: Conseil social
+      abgrenzung_fibu: Régularisation comptabilité financière
+      raeumlichkeiten: Locaux
+      mittelbeschaffung: Collecte de fonds
+      verwaltung: Administration
+      medien_und_publikationen: Médias et publications
+      jahreskurse: Cours annuels
+      blockkurse: Cours en bloc
+      tageskurse: Cours d'un jour
+      treffpunkte: Lieux d'accueil
+      lufeb: PROSPREH
       pro_verein:
         # row-labels
         type: Types de frais
@@ -706,6 +726,16 @@ fr:
       headers:
         beratung: Sozialberatung
       beratung: Sozialberatung
+      abgrenzung_fibu: Régularisation comptabilité financière
+      raeumlichkeiten: Locaux
+      mittelbeschaffung: Collecte de fonds
+      verwaltung: Administration
+      medien_und_publikationen: Médias et publications
+      jahreskurse: Cours annuels
+      blockkurse: Cours en bloc
+      tageskurse: Cours d'un jour
+      treffpunkte: Lieux d'accueil
+      lufeb: PROSPREH
       pro_verein:
         # row-labels
         type: Kostenarten
@@ -855,6 +885,16 @@ fr:
       headers:
         beratung: Sozialberatung
       beratung: Sozialberatung
+      abgrenzung_fibu: Régularisation comptabilité financière
+      raeumlichkeiten: Locaux
+      mittelbeschaffung: Collecte de fonds
+      verwaltung: Administration
+      medien_und_publikationen: Médias et publications
+      jahreskurse: Cours annuels
+      blockkurse: Cours en bloc
+      tageskurse: Cours d'un jour
+      treffpunkte: Lieux d'accueil
+      lufeb: PROSPREH
       pro_verein:
         # row-labels
         type: Kostenarten
