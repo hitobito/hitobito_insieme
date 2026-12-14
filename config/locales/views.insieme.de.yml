@@ -406,6 +406,16 @@ de:
       headers:
         beratung: Sozialberatung
       beratung: Sozialberatung
+      abgrenzung_fibu: Abgrenzung FiBu
+      raeumlichkeiten: Räumlichkeiten
+      mittelbeschaffung: Mittelbeschaffung
+      verwaltung: Verwaltung
+      medien_und_publikationen: Medien und Publikationen
+      jahreskurse: Jahreskurse
+      blockkurse: Blockkurse
+      tageskurse: Tageskurse
+      treffpunkte: Treffpunkte
+      lufeb: LUFEB
       pro_verein:
         # row-labels
         type: Kostenarten
@@ -553,6 +563,16 @@ de:
       headers:
         beratung: Sozialberatung
       beratung: Sozialberatung
+      abgrenzung_fibu: Abgrenzung FiBu
+      raeumlichkeiten: Räumlichkeiten
+      mittelbeschaffung: Mittelbeschaffung
+      verwaltung: Verwaltung
+      medien_und_publikationen: Medien und Publikationen
+      jahreskurse: Jahreskurse
+      blockkurse: Blockkurse
+      tageskurse: Tageskurse
+      treffpunkte: Treffpunkte
+      lufeb: LUFEB
       pro_verein:
         # row-labels
         type: Kostenarten
@@ -704,6 +724,16 @@ de:
       headers:
         beratung: Sozialberatung
       beratung: Sozialberatung
+      abgrenzung_fibu: Abgrenzung FiBu
+      raeumlichkeiten: Räumlichkeiten
+      mittelbeschaffung: Mittelbeschaffung
+      verwaltung: Verwaltung
+      medien_und_publikationen: Medien und Publikationen
+      jahreskurse: Jahreskurse
+      blockkurse: Blockkurse
+      tageskurse: Tageskurse
+      treffpunkte: Treffpunkte
+      lufeb: LUFEB
       pro_verein:
         # row-labels
         type: Kostenarten
@@ -853,6 +883,16 @@ de:
       headers:
         beratung: Sozialberatung
       beratung: Sozialberatung
+      abgrenzung_fibu: Abgrenzung FiBu
+      raeumlichkeiten: Räumlichkeiten
+      mittelbeschaffung: Mittelbeschaffung
+      verwaltung: Verwaltung
+      medien_und_publikationen: Medien und Publikationen
+      jahreskurse: Jahreskurse
+      blockkurse: Blockkurse
+      tageskurse: Tageskurse
+      treffpunkte: Treffpunkte
+      lufeb: LUFEB
       pro_verein:
         # row-labels
         type: Kostenarten
