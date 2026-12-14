@@ -121,11 +121,11 @@ fr:
         many: Personnes
         other: Personnes
       group/dachverein_gremium/leitung:
-        one: D
+        one: Direction
         many: Direction
         other: Direction
       group/dachverein_gremium/mitglied:
-        one: Membres
+        one: Membre
         many: Membres
         other: Membres
       group/dachverein_abonnemente/einzelabo:
@@ -149,7 +149,7 @@ fr:
         many: 'Membres du comité '
         other: 'Membres du comité '
       group/regionalverein/geschaeftsfuehrung:
-        one: d
+        one: Direction
         many: Direction
         other: Direction
       group/regionalverein/sekretariat:
@@ -177,7 +177,7 @@ fr:
         many: Facturation
         other: Facturation
       group/regionalverein/external:
-        one: E
+        one: Externe
         many: Externe
         other: Externe
       group/regionalverein/berechtigung_nur_lesen:
@@ -193,19 +193,19 @@ fr:
         many: Autorisation Factures
         other: Autorisation factures
       group/regionalverein_liste/listenverwaltung:
-        one: Li
+        one: Gestion des listes
         many: Gestion des listes
         other: Gestion des listes
       group/regionalverein_liste/person:
-        one: Pe
+        one: Person
         many: Personnes
         other: Personnes
       group/regionalverein_gremium/leitung:
-        one: D
+        one: Direction
         many: Direction
         other: Direction
       group/regionalverein_gremium/mitglied:
-        one: M
+        one: Membre
         many: Membres
         other: Membres
       group/aktivmitglieder/aktivmitglied:
@@ -311,7 +311,7 @@ fr:
         many: DIrection
         other: DIrection
       group/externe_organisation_gremium/mitglied:
-        one: M
+        one: Membre
         many: Membres
         other: Membres
       event/course/role/leader_admin:
@@ -514,6 +514,7 @@ fr:
         zugeteilte_kategorie: Catégorie attribuée
         year: Reporting dans l'année
         anzahl_kurse: Nombre de cours
+        betreuungsstunden: Heures d'accompagnement
 
         kursarten:
           weiterbildung: Formation continue
