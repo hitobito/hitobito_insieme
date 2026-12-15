@@ -63,7 +63,7 @@ module HitobitoInsieme
       StandardFormBuilder.include Insieme::StandardFormBuilder
 
       # decorators
-      PersonDecorator.prepend Insieme::PersonDecorator
+      PersonDecorator.label_identifier = :number
       EventDecorator.prepend Insieme::EventDecorator
 
       # domain

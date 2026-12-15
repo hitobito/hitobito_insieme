@@ -17,8 +17,8 @@ describe Person::QueryController do
       people(:regio_leader).update!(number: 10007)
       get :index, params: {q: "107"}, format: :json
 
-      expect(@response.body).to match(/107 Top Leader/)
-      expect(@response.body).to match(/10107 Active Person/)
+      expect(@response.body).to match(/Top Leader, Bern \(107\)/)
+      expect(@response.body).to match(/Active Person, Bern \(10107\)/)
       expect(@response.body).not_to match(/Flock Leader/)
     end
   end
