@@ -2,6 +2,7 @@
 
 ## unreleased
 
+* Die Personennummer wird in der Personensuche nicht mehr vorangestellt, sondern wie im Core nach Ort und Jahrgang angezeigt, z.B. `Muster Hans, Bern (2010; 123)` (hitobito_pbs#474)
 * Die insieme-spezifischen Korrespondenz- und Rechnungsadressen wurden in zusätzliche Adressen mit strukturierter Adresse überführt. Die Rechnungsadresse wird neu mit der Kategorie "Rechnungsadresse" erfasst. Die bisherigen Adressfelder sind auch aus dem JSON-API und den Exporten entfernt (hitobito_insieme#195)
 * Fehlende Übersetzungen der Eingabefelder in der Kostenrechnung und im Kursreport der Featureperioden 2020, 2022, 2024 und 2026 ergänzt (hitobito_insieme#202)
 
